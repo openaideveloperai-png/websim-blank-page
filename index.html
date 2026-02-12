@@ -1,17 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blank Page</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Components Preview</title>
+  <link rel="stylesheet" href="root-DLD8UkLY.css">
+  <link rel="stylesheet" href="site-Xm_IvsS4.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="app">
-        <img src="DHXS.svg" alt="Displayed image" class="main-image">
-        <div class="caption" id="components-list" aria-live="polite"></div>
-    </div>
-    <script src="script.js"></script>
+  <div id="app" aria-live="polite"></div>
+
+  <script type="module">
+    // Load component scripts (local files provided)
+    import "./components-gnvXLQkl.js";
+    import "./components-BSBzMbYV.js";
+
+    // Fetch the components HTML fragment and inject into #app
+    (async () => {
+      try {
+        const res = await fetch("components.html");
+        if (!res.ok) throw new Error("Failed to load components.html");
+        const html = await res.text();
+        document.getElementById("app").innerHTML = html;
+      } catch (err) {
+        console.error(err);
+        // Fallback content
+        document.getElementById("app").innerHTML = '<div style="padding:24px;text-align:center;">Unable to load components.</div>';
+      }
+    })();
+  </script>
+
+  <script src="script.js" nomodule></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
