@@ -1,4 +1,4 @@
-const SOURCE_URL = "https://websim.com/components";
+const SOURCE_URL = "/components";
 
 async function fetchAndInject(url) {
   const app = document.getElementById("app");
